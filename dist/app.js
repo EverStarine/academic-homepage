@@ -6,7 +6,12 @@ const pages = [
   {key:'publications', number:'05', title:'学术发表', en:'PUBLICATIONS', hint:'期刊论文 / 会议论文 / 预印本'},
   {key:'projects', number:'06', title:'工程项目', en:'PROJECTS', hint:'书籍写作 / 分卷 PDF / 阅读与下载'}
 ];
+const PAGE_LABELS = {
+  about:'个人档案',research:'研究与札记',teaching:'教学工作',activities:'学术交流',
+  publications:'学术发表',projects:'书籍与项目',guestbook:'交流与留言','research/notes':'研究资料'
+};
 const guestbookPage = {key:'guestbook', number:'07', title:'留言板', en:'GUESTBOOK', hint:'问题 / 想法 / 交流'};
+const researchNotesPageInfo = {key:'research/notes',number:'03',title:'思考与札记',en:'WORKING NOTES',hint:'研究报告 / 学术札记',parent:{key:'research',title:'主要研究'}};
 const main = document.querySelector('#main');
 const nav = document.querySelector('#primary-nav');
 const menu = document.querySelector('.menu-toggle');
@@ -214,7 +219,7 @@ function home(){return `
   </section>
   <section class="explore section-wrap" id="explore" aria-labelledby="explore-title"><div class="section-heading"><div><span class="section-no">INDEX</span><h2 id="explore-title">循此而入</h2></div><span class="mono">SIX CHAPTERS · ONE JOURNEY</span></div><div class="chapter-grid">${pages.map(p=>`<a class="chapter" href="#/${p.key}"><div class="chapter-top"><span>${p.number}</span>${arrow}</div><span class="chapter-en">${p.en}</span><h3>${p.title}</h3><p>${p.hint}</p><span class="chapter-line" aria-hidden="true"></span></a>`).join('')}</div></section>
   <section class="updates section-wrap">${sectionHead('UPDATES','近况与记录','RESEARCH & ACADEMIC LIFE')}<div class="updates-layout"><div class="updates-label"><span class="label-kicker">持续探索，慢慢积累。</span><p>研究方向、当前课程，<br>以及最近的学术交流。</p></div><div class="update-rows">${homeUpdatesMarkup()}</div></div></section>`;}
-function pageHeader(p){return `<div class="page-header section-wrap">${detailBreadcrumb(null,p.title)}<div class="page-title-row"><div><div class="eyebrow"><span></span> ${p.en}</div><h1>${p.title}</h1></div><span class="page-number" aria-hidden="true">${p.number}</span></div><div class="page-header-bottom"><p>${p.hint.replaceAll(' / ',' · ')}</p><span class="draft-marker"><i></i> ${p.key==='projects'?'书籍编写中':p.key==='guestbook'?'留言功能准备中':p.key==='teaching'?'教学工作':p.key==='activities'?'学术交流':'内容待补充'}</span></div></div>`;}
+function pageHeader(p){return `<div class="page-header section-wrap">${detailBreadcrumb(p.parent||null,p.title)}<div class="page-title-row"><div><div class="eyebrow"><span></span> ${p.en}</div><h1>${p.title}</h1></div><span class="page-number" aria-hidden="true">${p.number}</span></div><div class="page-header-bottom"><p>${p.hint.replaceAll(' / ',' · ')}</p><span class="draft-marker"><i></i> ${escapeResearchText(PAGE_LABELS[p.key]||p.title)}</span></div></div>`;}
 function about(){return `
   <div class="section-wrap page-body about-layout">
     <aside class="profile-card">
@@ -248,12 +253,17 @@ function about(){return `
   </div>`;}
 function escapeResearchText(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');}
 function researchKeywords(direction){return `<ul class="research-keywords" aria-label="研究关键词">${direction.keywords.map(word=>`<li>${escapeResearchText(word)}</li>`).join('')}</ul>`;}
+function researchNotesMarkup(){
+  if(!RESEARCH_NOTES.length)return emptyState('暂无研究札记','记录研究过程中的问题与想法。');
+  return `<ol class="research-note-list">${RESEARCH_NOTES.map(note=>`<li><article class="research-note" data-research-note="${escapeResearchText(note.id)}"><div class="research-note-info"><h3>${escapeResearchText(note.title)}</h3><p class="research-note-meta"><span>PDF · ${note.pages}页 · ${formatPdfSize(note.bytes)}</span></p></div><a class="research-note-download" href="${escapeResearchText(note.url)}" download="${escapeResearchText(note.originalName)}" aria-label="下载《${escapeResearchText(note.title)}》PDF">下载 PDF <span aria-hidden="true">↓</span></a></article></li>`).join('')}</ol>`;
+}
+function researchNotesPage(){return `<div class="section-wrap page-body research-notes-body"><p class="research-notes-intro">记录研究过程中的问题与想法。</p>${researchNotesMarkup()}</div>`;}
 function research(){return `<div class="section-wrap page-body">
   <section>${sectionHead('01','研究方向','RESEARCH AREAS')}<div class="research-grid">
     ${RESEARCH_DIRECTIONS.map((direction,index)=>`<a class="research-card" href="#/${direction.key}" aria-labelledby="research-${direction.slug}-title"><div class="research-art art-${index}" aria-hidden="true"><span></span><span></span><span></span><i>R / ${direction.number}</i></div><div class="research-card-body"><span class="mono muted">DIRECTION ${direction.number}</span><h3 id="research-${direction.slug}-title">${escapeResearchText(direction.title)}</h3><p>${escapeResearchText(direction.summary)}</p>${researchKeywords(direction)}<span class="research-card-link">详细介绍 ${arrow}</span></div></a>`).join('')}
   </div></section>
-  <section class="spaced-section">${sectionHead('02','研究项目','PROJECTS')}<div class="project-shell"><div class="table-head"><span>项目名称 / PROJECT</span><span>研究周期</span><span>进展</span></div>${emptyState('研究项目待补充','项目介绍与相关成果将在这里展示。',true)}</div></section>
-  <section class="spaced-section note-section"><div><span class="mono muted">WORKING NOTES</span><h2>思考与札记</h2><p>记录研究过程中的问题与想法。</p></div><div class="note-placeholder"><span>学术笔记待补充</span>${rule}</div></section>
+  <section class="spaced-section">${sectionHead('02','研究项目','PROJECTS')}<div class="project-shell"><div class="table-head"><span>项目名称 / PROJECT</span><span>研究周期</span><span>进展</span></div>${emptyState('暂无研究项目','这里收录研究项目与相关成果。',true)}</div></section>
+  <section class="spaced-section note-section"><div><span class="mono muted">WORKING NOTES</span><h2 id="research-notes-entry-title">思考与札记</h2><p>记录研究过程中的问题与想法。</p></div><a class="note-placeholder research-notes-entry" href="#/research/notes" aria-labelledby="research-notes-entry-title"><span class="note-entry-caption">查看研究札记 ${arrow}</span>${rule}</a></section>
 </div>`;}
 function detailBreadcrumb(parent,currentTitle,ancestors=[]){
   const trail=[{key:'',title:'首页'},...(parent?[parent]:[]),...ancestors];
@@ -262,7 +272,7 @@ function detailBreadcrumb(parent,currentTitle,ancestors=[]){
 function researchDetailHeader(direction){return `<div class="page-header section-wrap research-detail-header">
   ${detailBreadcrumb({key:'research',title:'主要研究'},direction.title)}
   <div class="page-title-row"><div><div class="eyebrow"><span></span> ${escapeResearchText(direction.en)}</div><h1>${escapeResearchText(direction.title)}</h1></div><span class="page-number" aria-hidden="true">R${direction.number}</span></div>
-  <div class="page-header-bottom"><p>${escapeResearchText(direction.field)} · ${escapeResearchText(direction.keywords.slice(1,3).join(' · '))}</p><span class="draft-marker"><i></i> 介绍初稿</span></div>
+  <div class="page-header-bottom"><p>${escapeResearchText(direction.field)} · ${escapeResearchText(direction.keywords.slice(1,3).join(' · '))}</p><span class="draft-marker"><i></i> ${escapeResearchText(direction.field)}</span></div>
 </div>`;}
 function researchDetail(direction){return `<div class="section-wrap page-body research-detail-body">
   <section class="research-overview" aria-label="方向概述">${direction.overview.map(paragraph=>`<p>${escapeResearchText(paragraph)}</p>`).join('')}${researchKeywords(direction)}</section>
@@ -356,11 +366,23 @@ function activityRecordList(category='全部活动'){
 }
 function activities(){return `<div class="section-wrap page-body"><section>${sectionHead('01','活动记录','ACADEMIC EXCHANGE')}<div class="filter-bar"><div class="filter-group" role="group" aria-label="活动分类">${['全部活动','学术会议','交流访问','学术服务'].map((title,index)=>`<button class="filter${index===0?' active':''}" data-activity="${title}" aria-pressed="${index===0}">${title}</button>`).join('')}</div><span class="filter-caption" id="activity-count">${ACTIVITY_RECORDS.length} 条记录</span></div><div id="activity-results" aria-live="polite">${activityRecordList()}</div></section><section class="spaced-section activity-preview">${sectionHead('02','活动剪影','MOMENTS')}<div class="moment-placeholder"><div class="moment-frame" aria-hidden="true"><span>＋</span></div><div><span class="mono">MOMENTS TO COME</span><h3>交流，让思想相遇。</h3><p>活动照片与相关记录待补充</p></div></div></section></div>`;}
 function publications(){return `<div class="section-wrap page-body"><section>${sectionHead('01','发表列表','PUBLICATION LIST')}<div class="publication-toolbar"><div class="filter-group" role="group" aria-label="发表类型">${['全部','期刊论文','会议论文','预印本'].map((t,i)=>`<button class="filter${i===0?' active':''}" data-publication="${t}" aria-pressed="${i===0}">${t}</button>`).join('')}</div><label class="search-box"><span class="search-icon" aria-hidden="true"></span><input type="search" id="publication-search" placeholder="搜索标题、作者或关键词" aria-label="搜索学术发表"><kbd aria-hidden="true">/</kbd></label></div><div class="publication-meta"><span id="publication-count">全部发表 · 0 项</span><span>按年份排列 <span aria-hidden="true">↓</span></span></div><div id="publication-results" aria-live="polite">${emptyState('学术发表待补充','论文题目、作者、发表信息及相关链接将在这里展示。')}</div><div class="publication-legend"><span><i></i> 发表记录将包含</span><span>论文题目</span><span>作者信息</span><span>发表年份</span><span>期刊 / 会议</span><span>全文 / DOI</span></div></section></div>`;}
-function projects(){return `<div class="section-wrap page-body projects-page"><div class="projects-intro"><p>书稿仍在编写；各卷标注当前 PDF 文件日期。</p><span class="mono">${BOOK_PROJECTS.length} PROJECTS / ${BOOK_PROJECTS.reduce((total, project) => total + project.books.length, 0)} PDF FILES</span></div><div class="book-projects">${BOOK_PROJECTS.map((project,index)=>`<section class="book-project" aria-labelledby="project-${project.id}"><div class="book-project-cover cover-${project.id}"><span class="mono">WRITING PROJECT / 0${index+1}</span><div class="book-cover-lines" aria-hidden="true"><i></i><i></i><i></i></div><h2 id="project-${project.id}">${project.name}</h2><span class="book-project-en">${project.en}</span><div class="book-cover-bottom"><span><i></i> 编写中</span><span>${project.books.length} 卷 · PDF</span></div></div><div class="book-project-content"><div class="book-list-heading"><span>分卷阅读</span><span>PDF LIBRARY</span></div><ol class="book-list">${project.books.map(book=>`<li class="book-row"><span class="book-volume">第${['一','二','三','四','五'][book.volume-1]}卷</span><div class="book-info"><h3>${book.title}</h3><p>${book.pages} 页 <i>·</i> ${(book.bytes/1048576).toFixed(1)} MB <i>·</i> 文件日期 <time datetime="${book.date}">${book.date}</time></p></div><div class="book-actions"><a class="book-read" href="${book.url}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="在线阅读${project.name}第${book.volume}卷：${book.title} PDF，新标签页打开">阅读 PDF <span aria-hidden="true">↗</span></a><a class="book-download" href="${book.url}" download="${project.name}-第${book.volume}卷.pdf" type="application/pdf" aria-label="下载${project.name}第${book.volume}卷 PDF">下载 <span aria-hidden="true">↓</span></a></div></li>`).join('')}</ol></div></section>`).join('')}</div></div>`;}
+function projects() {
+  const projectCards = BOOK_PROJECTS.map((project,index) => `
+    <details class="book-disclosure">
+      <summary class="book-disclosure-summary cover-${project.id}">
+        <span class="book-cover-lines book-disclosure-art" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="book-disclosure-title">${project.name}</span>
+        <span class="book-disclosure-count">${project.books.length} 卷</span>
+        <span class="book-disclosure-icon" aria-hidden="true"></span>
+      </summary>
+      <section class="book-project" aria-labelledby="project-${project.id}"><div class="book-project-cover cover-${project.id}"><span class="mono">WRITING PROJECT / 0${index+1}</span><div class="book-cover-lines" aria-hidden="true"><i></i><i></i><i></i></div><h2 id="project-${project.id}">${project.name}</h2><span class="book-project-en">${project.en}</span><div class="book-cover-bottom"><span><i></i> 编写中</span><span>${project.books.length} 卷 · PDF</span></div></div><div class="book-project-content"><div class="book-list-heading"><span>分卷阅读</span><span>PDF LIBRARY</span></div><ol class="book-list">${project.books.map(book=>`<li class="book-row"><span class="book-volume">第${['一','二','三','四','五'][book.volume-1]}卷</span><div class="book-info"><h3>${book.title}</h3><p>${book.pages} 页 <i>·</i> ${(book.bytes/1048576).toFixed(1)} MB <i>·</i> 文件日期 <time datetime="${book.date}">${book.date}</time></p></div><div class="book-actions"><a class="book-read" href="${book.url}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="在线阅读${project.name}第${book.volume}卷：${book.title} PDF，新标签页打开">阅读 PDF <span aria-hidden="true">↗</span></a><a class="book-download" href="${book.url}" download="${project.name}-第${book.volume}卷.pdf" type="application/pdf" aria-label="下载${project.name}第${book.volume}卷 PDF">下载 <span aria-hidden="true">↓</span></a></div></li>`).join('')}</ol></div></section>
+    </details>`).join('');
+  return `<div class="section-wrap page-body projects-page"><div class="projects-intro"><p>书稿仍在编写；各卷标注当前 PDF 文件日期。</p><span class="mono">${BOOK_PROJECTS.length} PROJECTS / ${BOOK_PROJECTS.reduce((total, project) => total + project.books.length, 0)} PDF FILES</span></div><div class="book-projects">${projectCards}</div></div>`;
+}
 function guestbook(){return `<div class="section-wrap page-body"><section>${sectionHead('01','交流与留言','CONVERSATION')}${emptyState('暂无留言','留言功能准备中。')}</section></div>`;}
 const ALL_TEACHING_PAGES = [...TEACHING_PAGES,...PAST_COURSES.flatMap(data=>teachingPagesForCourse(data))];
 const teachingPageRenderers = {syllabus:teachingSyllabus,notes:teachingNotes,exercises:teachingExercises};
-const renderers = {home,about,research,teaching,activities,publications,projects,guestbook, ...Object.fromEntries(ALL_TEACHING_PAGES.map(page=>[page.key,()=>teachingPageRenderers[page.key.split('/').pop()](teachingPageData(page))])), ...Object.fromEntries(RESEARCH_DIRECTIONS.map(direction=>[direction.key,()=>researchDetail(direction)]))};
+const renderers = {home,about,research,teaching,activities,publications,projects,guestbook,[researchNotesPageInfo.key]:researchNotesPage, ...Object.fromEntries(ALL_TEACHING_PAGES.map(page=>[page.key,()=>teachingPageRenderers[page.key.split('/').pop()](teachingPageData(page))])), ...Object.fromEntries(RESEARCH_DIRECTIONS.map(direction=>[direction.key,()=>researchDetail(direction)]))};
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const QUOTE_ROTATION_MS = 8000;
 let quoteIndex = 0;
@@ -371,7 +393,7 @@ let quoteAnimation = null;
 const indicators = new WeakMap();
 const contentAnimations = new WeakMap();
 const activeAnimations = new Set();
-const pageOrder = ['home', ...pages.flatMap(page=>page.key==='research'?[page.key,...RESEARCH_DIRECTIONS.map(direction=>direction.key)]:page.key==='teaching'?[page.key,...ALL_TEACHING_PAGES.map(item=>item.key)]:[page.key]), guestbookPage.key];
+const pageOrder = ['home', ...pages.flatMap(page=>page.key==='research'?[page.key,...RESEARCH_DIRECTIONS.map(direction=>direction.key),researchNotesPageInfo.key]:page.key==='teaching'?[page.key,...ALL_TEACHING_PAGES.map(item=>item.key)]:[page.key]), guestbookPage.key];
 let hasRendered = false;
 
 function animateContent(element,direction=1,compact=false){
@@ -445,10 +467,10 @@ function render(){
   currentPage = Object.hasOwn(renderers,route)?route:'home';
   const direction = RESEARCH_DIRECTIONS.find(item=>item.key===currentPage);
   const teachingPage = ALL_TEACHING_PAGES.find(item=>item.key===currentPage);
-  const p = pages.find(p=>p.key===currentPage) || (currentPage===guestbookPage.key?guestbookPage:null);
+  const p = pages.find(p=>p.key===currentPage) || (currentPage===guestbookPage.key?guestbookPage:currentPage===researchNotesPageInfo.key?researchNotesPageInfo:null);
   main.innerHTML=(direction?researchDetailHeader(direction):teachingPage?teachingDetailHeader(teachingPage):p?pageHeader(p):'')+renderers[currentPage]();
   document.title=direction?`${direction.title} · EverStarine`:teachingPage?`${teachingPage.title}${teachingPage.courseId?' · '+teachingPageData(teachingPage).course.name:''} · EverStarine`:p?`${p.title} · EverStarine`:'EverStarine · 个人学术主页';
-  const navigationPage=direction?'research':teachingPage?'teaching':currentPage;
+  const navigationPage=direction?'research':teachingPage?'teaching':p?.parent?.key||currentPage;
   nav.querySelectorAll('a').forEach(a=>{const active=a.dataset.page===navigationPage;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
   window.scrollTo({top:0,behavior:'instant'});

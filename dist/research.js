@@ -152,3 +152,88 @@ const RESEARCH_DIRECTIONS = [
     ]
   }
 ];
+
+// 归档报告保留原文件名与校验元信息。
+const RESEARCH_NOTES = [
+  {
+    "id": "semialgebraic-decision",
+    "title": "半代数集的判定与半定表示识别：精确判定、可判定性边界与无界 LMI 的研究纲领",
+    "originalName": "半代数集判定问题研究.pdf",
+    "url": "./assets/pdf/research-notes/semialgebraic-decision.pdf",
+    "pages": 57,
+    "bytes": 559467,
+    "sha256": "1ea2f9e7759b0bb02b26947cffc08068ca1cc1db61feee21e9d85cc9b0ac71fe"
+  },
+  {
+    "id": "complete-reduction-moving-residues",
+    "title": "完全约化与移动留数：高度一 Liouvillian 扩张中伸缩子的存在性",
+    "originalName": "符号积分完全约化问题研究报告.pdf",
+    "url": "./assets/pdf/research-notes/complete-reduction-moving-residues.pdf",
+    "pages": 53,
+    "bytes": 1357666,
+    "sha256": "f6cb64955bcee87277fd848e8b97b78722a988150bcf40597268f9c22c0bc761"
+  },
+  {
+    "id": "integral-spectral-center",
+    "title": "积分谱中心：形式矩阵对角化的特殊纤维判据与不显式计算整闭包的判定流程",
+    "originalName": "积分谱中心：形式矩阵对角化的特殊纤维判据与不显式计算整闭包的判定流程.pdf",
+    "url": "./assets/pdf/research-notes/integral-spectral-center.pdf",
+    "pages": 16,
+    "bytes": 487583,
+    "sha256": "8d7aed8131b845aff41396df789c945a794618cd78833c05f1e63c8329376086"
+  },
+  {
+    "id": "fast-matrix-multiplication",
+    "title": "快速矩阵乘法、Fourier 方法与张量障碍",
+    "originalName": "快速矩阵乘法复杂度问题研究.pdf",
+    "url": "./assets/pdf/research-notes/fast-matrix-multiplication.pdf",
+    "pages": 56,
+    "bytes": 499178,
+    "sha256": "fe2587db9b8363c165423fb536abc142ed6c74161461c51046f9a05939db5ecb"
+  },
+  {
+    "id": "hermitian-double-collision",
+    "title": "离散赋值环上分裂 Hermitian 双碰撞的谱格缺陷",
+    "originalName": "离散赋值环上分裂Hermitian双碰撞的谱格缺陷.pdf",
+    "url": "./assets/pdf/research-notes/hermitian-double-collision.pdf",
+    "pages": 50,
+    "bytes": 615827,
+    "sha256": "adf5791bb2677f331ab4ba2f4174f6f04f9dc0a52c88047bdc0333082c9c4b2e"
+  },
+  {
+    "id": "bidual-local-cohomology",
+    "title": "双对偶复形的上同调与局部上同调",
+    "originalName": "双对偶复形的上同调与局部上同调.pdf",
+    "url": "./assets/pdf/research-notes/bidual-local-cohomology.pdf",
+    "pages": 22,
+    "bytes": 541902,
+    "sha256": "4fb5c9689b042092474bb17600af3b43eddd909d2eb6cd42056dfb04e6dd123b"
+  },
+  {
+    "id": "spectral-cover-defect-modules",
+    "title": "形式幂级数矩阵对角化的谱覆盖与谱缺陷模方法",
+    "originalName": "形式幂级数矩阵对角化的谱覆盖与谱缺陷模方法.pdf",
+    "url": "./assets/pdf/research-notes/spectral-cover-defect-modules.pdf",
+    "pages": 13,
+    "bytes": 463717,
+    "sha256": "592c255888afe377351019abdd0f8240fc9bfa7b353461d08a3499c89f2aed0b"
+  },
+  {
+    "id": "regular-invariants-diagonalizability",
+    "title": "正则不变量不能决定多变量形式幂级数环上的可对角化性",
+    "originalName": "正则不变量不能决定多变量形式幂级数环上的可对角化性.pdf",
+    "url": "./assets/pdf/research-notes/regular-invariants-diagonalizability.pdf",
+    "pages": 17,
+    "bytes": 500735,
+    "sha256": "deec24241317a247b7c3525059d9a3fce80338d5eac94836866bc2338de55ffe"
+  },
+  {
+    "id": "polycyclic-rewriting-complexity",
+    "title": "多循环群中的收敛重写与内在峰值复杂度",
+    "originalName": "组合群论自由商群判定问题研究.pdf",
+    "url": "./assets/pdf/research-notes/polycyclic-rewriting-complexity.pdf",
+    "pages": 40,
+    "bytes": 1141150,
+    "sha256": "fa62699425ee2dbe83c11573f1149e0ee33d9588b65700061b7b3a21a5fe3ce8"
+  }
+];

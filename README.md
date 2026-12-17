@@ -12,7 +12,7 @@
 
 - 首页、个人介绍、主要研究、教学计划、参与活动、学术发表、工程项目和留言板框架；研究方向及当前、历年课程资料设有独立子页面。
 - 浅色植物景观布局、样式、标识和背景插画。
-- 分析学 3 卷、代数学 5 卷、几何学 5 卷，以及 6 份教学 PDF，共 19 份 PDF；保留在线阅读和下载入口。教学资料包括线性代数 I、II 教材及第 01–04 次习题课讲义，II 教材按历史课程独立归档。
+- [教材书架](https://everstarine.github.io/academic-homepage/#/projects)收录《分析学》3 卷、《代数学》5 卷、《几何学》5 卷及《数论》3 卷，提供分卷阅读和下载。另有 6 份教学资料与 9 份研究札记，共 31 份 PDF。教学资料包括《线性代数 I》《线性代数 II》及第 01 至 04 次习题课讲义。
 - 首页展示轮换引语，以及从研究、当前课程和活动数据生成的“近况与记录”摘要；研究尚无具体进展记录时展示研究方向概览，活动按实际日期取最新记录。
 - 个人介绍包含学习经历、单位与联系方式；学术邮箱支持点击复制，邮箱与 GitHub 入口仅在个人介绍展示。arXiv 作者 ID 和 ORCID 研究者 ID 保留空位。
 - 研究栏目包含奇点与分层理论、算子代数、AI 与形式化；教学栏目区分当前与历年课程，包含课表、大纲、讲义、参考书和试卷空位；活动栏目展示会议和访问记录，支持分类筛选。
@@ -26,9 +26,9 @@
 
 GitHub Pages：<https://everstarine.github.io/academic-homepage/>
 
-ChatGPT Sites：<https://wuling-academic-study-1011.pretty-grass-6439.chatgpt.site/>。
+本仓库仅记录 GitHub Pages 的公开版本。
 
-本批次同步目标为 ChatGPT Sites 与 GitHub Pages 使用同一份当前网站文件，并同步 GitHub `main` 源码副本。本说明记录同步范围；发布是否完成以相应托管服务状态和线上文件核验为准。
+其他托管平台独立维护，内容可能与 GitHub Pages 不同。
 
 `main` 分支保留 `dist/` 源码与资源；`gh-pages` 分支将相同文件放在根目录供 Pages 发布，并使用 `.nojekyll` 保持静态文件原样。GitHub 自动发布推送到 `gh-pages` 的更新；只修改 `main` 或本地文件不会更新线上页面。
 
@@ -48,13 +48,13 @@ PDF 位于 `dist/assets/pdf/`，卷册信息和下载地址定义在 `dist/books
 
 页面内容与交互位于 `dist/app.js`，入口和样式分别位于 `dist/index.html`、`dist/styles.css`。栏目数据分开维护：
 
-- `dist/research.js`：研究方向介绍与研究进展集合；当前进展集合为空，首页使用方向概览。
+- `dist/research.js` 保存研究方向和[思考与札记](https://everstarine.github.io/academic-homepage/#/research/notes)的题名、下载地址及校验值。
 - `dist/teaching.js`：当前课程、历年课程、课表、教学大纲和资料索引；教学 PDF 放在 `dist/assets/pdf/teaching/`，历年课程使用独立课程目录。
 - `dist/activities.js`：会议与访问记录，按实际活动日期排序。
-- `dist/books.js`：分析学、代数学和几何学的分卷信息。
+- `dist/books.js` 保存四套教材的分卷信息。
 
 初始快照源版本：`782b61656abdf1df1afd51c3ef957df676a91842`。
 
-三套书的 PDF 已于 2026-11-16 按各教材项目的最新根目录成品核对，共 13 册；分卷题名、页数、大小、文件日期与 SHA-256 定义在 `dist/books.js`。网页文件日期使用原 PDF 的北京时间更新日期，不改成上传日期。
+2026-12-17 已核对 16 册教材的题名、页数、大小、文件日期与 SHA-256。页面日期采用各 PDF 的北京时间修改日期。
 
 以上版本和日期仅作为旧文件比较基准，不代表当前线上状态；新基准覆盖且不再需回溯时更新或清理这些历史信息。
