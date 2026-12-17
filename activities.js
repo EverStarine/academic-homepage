@@ -16,6 +16,21 @@ const ACTIVITY_RECORDS = [
     ]
   },
   {
+    "id": "lean-course-2026",
+    "category": "学术服务",
+    "title": "Lean 入门课程",
+    "subtitle": "An Introductory Lean Course",
+    "startDate": "2026-05-30",
+    "endDate": "2026-06-13",
+    "startLabel": "2026.05.30",
+    "endLabel": "06.13",
+    "location": "北京 · 中国科学院数学与系统科学研究院南楼204室",
+    "participation": "组织安排与志愿服务",
+    "detail": "课程分三次举行：5月30日、6月6日、6月13日。主讲：Filippo A. E. Nuccio Mortarino Majno di Capriglio。",
+    "sources": [],
+    "sourceNote": "用户提供的课程海报；年份依据海报所载2026年5月25日报名截止日期。"
+  },
+  {
     "id": "cm-2026",
     "category": "学术会议",
     "title": "第十六届中国数学会计算机数学大会（CM）",

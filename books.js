@@ -6,30 +6,30 @@ const BOOK_PROJECTS = [
     "books": [
       {
         "volume": 1,
-        "title": "实分析：测度、函数空间与几何分析",
-        "pages": 1216,
+        "title": "实分析",
+        "pages": 1260,
         "url": "./assets/pdf/analysis-book-1.pdf",
-        "bytes": 5762410,
-        "date": "2026-11-21",
-        "sha256": "4e5b77b1dbcdf810c10a451f9a57256e6513ac98c66a408bcabb59a0ced423b5"
+        "bytes": 6071041,
+        "date": "2026-12-12",
+        "sha256": "a0fc15e753f6aec9d04c37384a3220445e049f1166304f67c38a71e229549b7f"
       },
       {
         "volume": 2,
-        "title": "Fourier 分析、偏微分方程与调和分析",
-        "pages": 1233,
+        "title": "偏微分方程与调和分析",
+        "pages": 1291,
         "url": "./assets/pdf/analysis-book-2.pdf",
-        "bytes": 6040328,
-        "date": "2026-11-21",
-        "sha256": "260d9ea5d76177262aba4709ed84a98f68114bc2cbd55a76cb0526ea7646e71b"
+        "bytes": 6371492,
+        "date": "2026-12-12",
+        "sha256": "4d1f85ab438b70c1170c4c4ed2e9c4e51cefb04ab16676975e713e0cc50f8bb9"
       },
       {
         "volume": 3,
-        "title": "复分析、共形几何与解析数论",
-        "pages": 1188,
+        "title": "复分析与解析数论",
+        "pages": 1218,
         "url": "./assets/pdf/analysis-book-3.pdf",
-        "bytes": 5541614,
-        "date": "2026-11-21",
-        "sha256": "b67723fbe735f09a39c011ec291384eca5d1515ae851de5d9dac7efeab833760"
+        "bytes": 5725953,
+        "date": "2026-12-15",
+        "sha256": "764b6902b07ea2ae990d9023509cfbe6bcfe79bd4f2acf9fe3190f1ecf34e78b"
       }
     ]
   },
@@ -40,48 +40,48 @@ const BOOK_PROJECTS = [
     "books": [
       {
         "volume": 1,
-        "title": "群、环、域与 Galois 理论",
-        "pages": 749,
+        "title": "群、环与域",
+        "pages": 773,
         "url": "./assets/pdf/algebra-book-1.pdf",
-        "bytes": 4098382,
-        "date": "2026-11-21",
-        "sha256": "d0a8454bf4be9b2807e7aeadd0206d5d527d2b5a156435c4fadc1e6b7c761890"
+        "bytes": 4247737,
+        "date": "2026-12-16",
+        "sha256": "dec78677c7183e320d4a603a6cf0e5c3d87c61fb1e5613b982154bb06c99f3f0"
       },
       {
         "volume": 2,
-        "title": "模、多线性代数与非交换环",
-        "pages": 695,
+        "title": "模论、多线性代数与非交换环论",
+        "pages": 723,
         "url": "./assets/pdf/algebra-book-2.pdf",
-        "bytes": 3871937,
-        "date": "2026-11-21",
-        "sha256": "8570c0e9dbfade1c37510187c9cfeff4b8769ce9f7936b64a72c85214fd3c1b9"
+        "bytes": 4063491,
+        "date": "2026-12-16",
+        "sha256": "bafd662eb58adfcc62bd44d2f1b6c57062ca5b44d19f5e4b939a4260c1e40160"
       },
       {
         "volume": 3,
         "title": "交换代数与代数几何方法",
-        "pages": 865,
+        "pages": 907,
         "url": "./assets/pdf/algebra-book-3.pdf",
-        "bytes": 4701723,
-        "date": "2026-11-21",
-        "sha256": "14eeda8d9629da637d9b4b5338713e515ab8b15a6f51eae200eca331c7e6c904"
+        "bytes": 4952171,
+        "date": "2026-12-16",
+        "sha256": "024d8c5d64134f60ac1452df77d2c636748e85f5549f74c43fc9d790e5a474df"
       },
       {
         "volume": 4,
-        "title": "范畴与同调代数",
-        "pages": 742,
+        "title": "范畴论与同调代数",
+        "pages": 758,
         "url": "./assets/pdf/algebra-book-4.pdf",
-        "bytes": 4066998,
-        "date": "2026-11-21",
-        "sha256": "355bc5f13efca79fee6a532a2ce08138d48402d79f64e6228f36a0a6f8304f92"
+        "bytes": 4139718,
+        "date": "2026-12-16",
+        "sha256": "2c9902317852af5f1d07a41d27a21df5fa2212fd2c7ea3a62884f7bc920a4ac5"
       },
       {
         "volume": 5,
-        "title": "表示论：有限群、箭图与 Lie 代数",
-        "pages": 882,
+        "title": "表示论",
+        "pages": 973,
         "url": "./assets/pdf/algebra-book-5.pdf",
-        "bytes": 4714184,
-        "date": "2026-11-21",
-        "sha256": "2ecbfef689c2630e92389f23df26febef4c544aea33bd8a5f1fed17371550f53"
+        "bytes": 5245364,
+        "date": "2026-12-16",
+        "sha256": "4be868ccc145e6d407f41ff0efa0b83f5707fa1d98d0423888bd806bc299e785"
       }
     ]
   },
@@ -93,47 +93,81 @@ const BOOK_PROJECTS = [
       {
         "volume": 1,
         "title": "古典几何与光滑流形",
-        "pages": 1065,
+        "pages": 1249,
         "url": "./assets/pdf/geometry-book-1.pdf",
-        "bytes": 5559845,
-        "date": "2026-11-21",
-        "sha256": "89bbc357498b5dcd09a8864f7a0e37dffbb87562587693be85e1e750b05f4d05"
+        "bytes": 6516810,
+        "date": "2026-12-15",
+        "sha256": "f48160b926fcf485a04401056c5d8251ccf992773a892379886531c124e834d2"
       },
       {
         "volume": 2,
         "title": "代数拓扑与微分拓扑",
-        "pages": 1009,
+        "pages": 1175,
         "url": "./assets/pdf/geometry-book-2.pdf",
-        "bytes": 5299002,
-        "date": "2026-11-21",
-        "sha256": "a25a7f3514734a9962ad8a9d40b9c57cabdd59856979328482f777f453eb2b99"
+        "bytes": 6242658,
+        "date": "2026-12-15",
+        "sha256": "9d423afec407c5d584c9aefe49cae5f1229f1b898e466261c22ac0bbcf3c39a8"
       },
       {
         "volume": 3,
         "title": "黎曼几何与几何分析",
-        "pages": 1320,
+        "pages": 1484,
         "url": "./assets/pdf/geometry-book-3.pdf",
-        "bytes": 6694623,
-        "date": "2026-11-21",
-        "sha256": "393ddbd5796c3eac4c5bb5d1fe5371d1c81bf4a2e4bf1bdb6143c910148c3a9a"
+        "bytes": 7629748,
+        "date": "2026-12-15",
+        "sha256": "712184c36305ffd90138282035890c7161dcd46cd957a0c336d608dfa4601ce3"
       },
       {
         "volume": 4,
         "title": "复几何与辛几何",
-        "pages": 1342,
+        "pages": 1398,
         "url": "./assets/pdf/geometry-book-4.pdf",
-        "bytes": 6804486,
-        "date": "2026-11-21",
-        "sha256": "49e33f41566df3552f9a0cd1c3f650cf4a1d94d2a4e8d18e0acb8f6d3806cbf1"
+        "bytes": 7146856,
+        "date": "2026-12-16",
+        "sha256": "1530c1b16aa8c7bdaddc48e9892e6231ddf54204d217fb32b8dfc710fccaacd3"
       },
       {
         "volume": 5,
         "title": "代数几何",
-        "pages": 1107,
+        "pages": 1123,
         "url": "./assets/pdf/geometry-book-5.pdf",
-        "bytes": 5782978,
-        "date": "2026-11-21",
-        "sha256": "25c58de68b287be1023b23c5bb2e10e1b402614e51b4bbc79ceff83b1fe66593"
+        "bytes": 5934697,
+        "date": "2026-12-16",
+        "sha256": "b78df106d5d134cf9e3ea0701f5e58261b37947d7311760312a243e24b0c58db"
+      }
+    ]
+  },
+  {
+    "id": "number-theory",
+    "name": "数论",
+    "en": "NUMBER THEORY",
+    "books": [
+      {
+        "volume": 1,
+        "title": "代数数论与局部—整体方法",
+        "pages": 781,
+        "url": "./assets/pdf/number-theory-book-1.pdf",
+        "bytes": 4696931,
+        "date": "2026-12-12",
+        "sha256": "88b6fa87076787f40a71071925e76b463871715fa0429fd124a6a700a341d5c1"
+      },
+      {
+        "volume": 2,
+        "title": "解析数论与自守形式",
+        "pages": 874,
+        "url": "./assets/pdf/number-theory-book-2.pdf",
+        "bytes": 5080619,
+        "date": "2026-12-15",
+        "sha256": "6433823d8e934a3ccab96c9a5b251347ddf2188984578d8f8ec3827203e1fe58"
+      },
+      {
+        "volume": 3,
+        "title": "丢番图几何与现代算术",
+        "pages": 916,
+        "url": "./assets/pdf/number-theory-book-3.pdf",
+        "bytes": 5329159,
+        "date": "2026-12-16",
+        "sha256": "aeecfed8971ba2ce4f98e207ad908db83dc89e05d2d1714eeccd7bcf6778d45d"
       }
     ]
   }
