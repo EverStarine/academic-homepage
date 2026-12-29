@@ -7,29 +7,29 @@ const BOOK_PROJECTS = [
       {
         "volume": 1,
         "title": "实分析",
-        "pages": 1260,
+        "pages": 1262,
         "url": "./assets/pdf/analysis-book-1.pdf",
-        "bytes": 6071041,
-        "date": "2026-12-12",
-        "sha256": "a0fc15e753f6aec9d04c37384a3220445e049f1166304f67c38a71e229549b7f"
+        "bytes": 6079320,
+        "date": "2026-12-29",
+        "sha256": "faac56ba9d9766d9ddd064ecd7d1ec8d5d3aeee59aa62490023662744ecfcbcd"
       },
       {
         "volume": 2,
         "title": "偏微分方程与调和分析",
-        "pages": 1291,
+        "pages": 1295,
         "url": "./assets/pdf/analysis-book-2.pdf",
-        "bytes": 6371492,
-        "date": "2026-12-12",
-        "sha256": "4d1f85ab438b70c1170c4c4ed2e9c4e51cefb04ab16676975e713e0cc50f8bb9"
+        "bytes": 6388836,
+        "date": "2026-12-29",
+        "sha256": "e0105ac0dd85a533f59d7cd199a3d9e5fa307eb519e6b0e39deb5073dcce93a6"
       },
       {
         "volume": 3,
         "title": "复分析与解析数论",
-        "pages": 1218,
+        "pages": 1220,
         "url": "./assets/pdf/analysis-book-3.pdf",
-        "bytes": 5725953,
-        "date": "2026-12-15",
-        "sha256": "764b6902b07ea2ae990d9023509cfbe6bcfe79bd4f2acf9fe3190f1ecf34e78b"
+        "bytes": 5730581,
+        "date": "2026-12-29",
+        "sha256": "23c9abde5748909650a4a7252e521493fe87df926097916280ac796982d0c112"
       }
     ]
   },
@@ -41,20 +41,20 @@ const BOOK_PROJECTS = [
       {
         "volume": 1,
         "title": "群、环与域",
-        "pages": 773,
+        "pages": 775,
         "url": "./assets/pdf/algebra-book-1.pdf",
-        "bytes": 4247737,
-        "date": "2026-12-16",
-        "sha256": "dec78677c7183e320d4a603a6cf0e5c3d87c61fb1e5613b982154bb06c99f3f0"
+        "bytes": 4257651,
+        "date": "2026-12-19",
+        "sha256": "b0a0bd217a7b510ba730030c0a9d96eef389b7f48420b2f3c43bdc796217b542"
       },
       {
         "volume": 2,
         "title": "模论、多线性代数与非交换环论",
-        "pages": 723,
+        "pages": 759,
         "url": "./assets/pdf/algebra-book-2.pdf",
-        "bytes": 4063491,
-        "date": "2026-12-16",
-        "sha256": "bafd662eb58adfcc62bd44d2f1b6c57062ca5b44d19f5e4b939a4260c1e40160"
+        "bytes": 4237697,
+        "date": "2026-12-29",
+        "sha256": "ad2877bd62de18bc4443636d93d2b9ea93c7035d2646f1e77bdb13056437f3a9"
       },
       {
         "volume": 3,
@@ -93,47 +93,47 @@ const BOOK_PROJECTS = [
       {
         "volume": 1,
         "title": "古典几何与光滑流形",
-        "pages": 1249,
+        "pages": 1253,
         "url": "./assets/pdf/geometry-book-1.pdf",
-        "bytes": 6516810,
-        "date": "2026-12-15",
-        "sha256": "f48160b926fcf485a04401056c5d8251ccf992773a892379886531c124e834d2"
+        "bytes": 6537419,
+        "date": "2026-12-29",
+        "sha256": "f8f5ab72bea3c2bc620ad9fa57da0eef9d23677f0aa7c3f9d593fdab96c6574d"
       },
       {
         "volume": 2,
         "title": "代数拓扑与微分拓扑",
-        "pages": 1175,
+        "pages": 1177,
         "url": "./assets/pdf/geometry-book-2.pdf",
-        "bytes": 6242658,
-        "date": "2026-12-15",
-        "sha256": "9d423afec407c5d584c9aefe49cae5f1229f1b898e466261c22ac0bbcf3c39a8"
+        "bytes": 6247565,
+        "date": "2026-12-29",
+        "sha256": "a74dd6f8aa62bcc9e3709fe41dd67c2bc38328ea193ed91d23eccbda6b88c942"
       },
       {
         "volume": 3,
         "title": "黎曼几何与几何分析",
         "pages": 1484,
         "url": "./assets/pdf/geometry-book-3.pdf",
-        "bytes": 7629748,
-        "date": "2026-12-15",
-        "sha256": "712184c36305ffd90138282035890c7161dcd46cd957a0c336d608dfa4601ce3"
+        "bytes": 7629763,
+        "date": "2026-12-19",
+        "sha256": "f23ba691f2e3715191da5923abd3104f03d4e8ed71bdde157825b9c0dc767d5b"
       },
       {
         "volume": 4,
         "title": "复几何与辛几何",
-        "pages": 1398,
+        "pages": 1456,
         "url": "./assets/pdf/geometry-book-4.pdf",
-        "bytes": 7146856,
-        "date": "2026-12-16",
-        "sha256": "1530c1b16aa8c7bdaddc48e9892e6231ddf54204d217fb32b8dfc710fccaacd3"
+        "bytes": 7486027,
+        "date": "2026-12-29",
+        "sha256": "a07b687f97e35bbed0ecbb5e73014399bf85be8ce05cd1b7c61c0fe4939eaf78"
       },
       {
         "volume": 5,
         "title": "代数几何",
-        "pages": 1123,
+        "pages": 1425,
         "url": "./assets/pdf/geometry-book-5.pdf",
-        "bytes": 5934697,
-        "date": "2026-12-16",
-        "sha256": "b78df106d5d134cf9e3ea0701f5e58261b37947d7311760312a243e24b0c58db"
+        "bytes": 7949323,
+        "date": "2026-12-29",
+        "sha256": "b715f8c3161294226f8dd8adf03b6335d6b98990218c1c9326d9dd5fd192d69b"
       }
     ]
   },
@@ -145,29 +145,29 @@ const BOOK_PROJECTS = [
       {
         "volume": 1,
         "title": "代数数论与局部—整体方法",
-        "pages": 781,
+        "pages": 783,
         "url": "./assets/pdf/number-theory-book-1.pdf",
-        "bytes": 4696931,
-        "date": "2026-12-12",
-        "sha256": "88b6fa87076787f40a71071925e76b463871715fa0429fd124a6a700a341d5c1"
+        "bytes": 4706781,
+        "date": "2026-12-29",
+        "sha256": "4f640c368bd0ed30f24c202a54f871014e0197283062f943a9910f5703a4e06e"
       },
       {
         "volume": 2,
         "title": "解析数论与自守形式",
-        "pages": 874,
+        "pages": 912,
         "url": "./assets/pdf/number-theory-book-2.pdf",
-        "bytes": 5080619,
-        "date": "2026-12-15",
-        "sha256": "6433823d8e934a3ccab96c9a5b251347ddf2188984578d8f8ec3827203e1fe58"
+        "bytes": 5235301,
+        "date": "2026-12-29",
+        "sha256": "2362c3e6d6684a38ff9dc3038642c4a7e336a020cab013de45700023604b03fb"
       },
       {
         "volume": 3,
         "title": "丢番图几何与现代算术",
-        "pages": 916,
+        "pages": 964,
         "url": "./assets/pdf/number-theory-book-3.pdf",
-        "bytes": 5329159,
-        "date": "2026-12-16",
-        "sha256": "aeecfed8971ba2ce4f98e207ad908db83dc89e05d2d1714eeccd7bcf6778d45d"
+        "bytes": 5552879,
+        "date": "2026-12-29",
+        "sha256": "471fdff3c7e01a5d48b46cf6ab235732d9fea1702edb389add9a872b2624dee2"
       }
     ]
   }
